@@ -304,7 +304,7 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
   const effectivePathD = measuredPathD || fallbackPathD;
 
   return (
-    <div className="relative w-full bg-black/95 backdrop-blur-2xl text-white rounded-3xl p-2 sm:p-6 lg:p-12 overflow-hidden shadow-2xl border border-zinc-800 select-none">
+    <div className="relative w-full bg-[#050507] text-white rounded-3xl p-2 sm:p-6 lg:p-12 overflow-hidden shadow-2xl border border-zinc-800 select-none">
       {/* Background Starry Dust & Subtle Neon Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-[8%] left-[30%] w-1.5 h-1.5 bg-emerald-400/80 rounded-full animate-pulse" />
@@ -621,7 +621,7 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
 
                       {/* Right Column: Activity Card (Wide, clearly legible and fully visible) */}
                       <div className="w-[62%] sm:w-[45%] pr-0 sm:pr-2 lg:pr-8 flex-1 min-w-0">
-                        <div className="bg-black/95 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 lg:p-6 border border-zinc-800 hover:border-zinc-700 shadow-2xl shadow-black/80 transition-all text-left space-y-1.5 sm:space-y-3.5 relative group overflow-hidden">
+                        <div className="bg-[#0a0a0c] rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 lg:p-6 border border-zinc-800 hover:border-zinc-700 shadow-2xl shadow-black/80 transition-all text-left space-y-1.5 sm:space-y-3.5 relative group overflow-hidden">
                           {/* Header: Time Pill + Line + Cost */}
                           <div className="flex items-center justify-between gap-1">
                             <span className="px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] sm:text-xs font-black tracking-wide flex items-center gap-1 sm:gap-1.5 shadow-sm shrink-0">
@@ -738,7 +738,7 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
                         </div>
 
                         {/* Attached Activity Card */}
-                        <div className="flex-1 min-w-0 bg-black/95 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 lg:p-6 border border-zinc-800 hover:border-zinc-700 shadow-2xl shadow-black/80 transition-all text-left space-y-1.5 sm:space-y-3.5 relative group overflow-hidden">
+                        <div className="flex-1 min-w-0 bg-[#0a0a0c] rounded-2xl sm:rounded-3xl p-2.5 sm:p-5 lg:p-6 border border-zinc-800 hover:border-zinc-700 shadow-2xl shadow-black/80 transition-all text-left space-y-1.5 sm:space-y-3.5 relative group overflow-hidden">
                           {/* Header */}
                           <div className="flex items-center justify-between gap-1">
                             <span className="px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[9px] sm:text-xs font-black tracking-wide flex items-center gap-1 sm:gap-1.5 shadow-sm shrink-0">
@@ -873,7 +873,7 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
             id="btn-add-place-serpentine"
             type="button"
             onClick={onAddPlace}
-            className="w-full group py-4 px-6 rounded-3xl border-2 border-dashed border-emerald-500/70 hover:border-emerald-400 bg-black/90 hover:bg-[#071610] backdrop-blur-2xl transition-all duration-300 flex items-center justify-between text-left shadow-2xl cursor-pointer ring-1 ring-emerald-500/30 hover:ring-emerald-500/60"
+            className="w-full group py-4 px-6 rounded-3xl border-2 border-dashed border-emerald-500/70 hover:border-emerald-400 bg-[#0a0a0c] hover:bg-[#071610] transition-all duration-300 flex items-center justify-between text-left shadow-2xl cursor-pointer ring-1 ring-emerald-500/30 hover:ring-emerald-500/60"
           >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-2xl bg-emerald-600 group-hover:bg-emerald-500 text-white flex items-center justify-center shadow-lg transition-colors shrink-0">

@@ -324,7 +324,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
   return (
     <div className="space-y-3.5 sm:space-y-6 max-w-7xl mx-auto pb-16 text-left">
       {/* Upper Itinerary Header Dashboard Card (Compact Pure black card) */}
-      <div className="bg-black/95 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-zinc-800 shadow-2xl space-y-2.5 sm:space-y-3 text-white">
+      <div className="bg-[#0a0a0c] rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-zinc-800 shadow-2xl space-y-2.5 sm:space-y-3 text-white">
         {/* Top Bar: Back to Step 6 (Left) & Enter Trip Mode (Right) */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 sm:gap-2">
@@ -432,7 +432,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
       </div>
 
       {/* Main Navigation Tabs & (on Itinerary) Your Days Dashboard Card */}
-      <div className="bg-black/95 backdrop-blur-2xl rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border border-zinc-800 shadow-2xl space-y-2.5 sm:space-y-3 text-white">
+      <div className="bg-[#0a0a0c] rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border border-zinc-800 shadow-2xl space-y-2.5 sm:space-y-3 text-white">
         {/* Navigation Tabs Bar */}
         <div className="flex items-center justify-start overflow-x-auto no-scrollbar">
           <div className="bg-black p-1 rounded-xl border border-zinc-800 flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
@@ -497,9 +497,9 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                     id={`day-card-${day.dayNumber}`}
                     type="button"
                     onClick={() => onSelectDay(day.dayNumber)}
-                    className={`w-28 sm:w-32 h-[68px] sm:h-[76px] p-2 sm:p-2.5 rounded-xl flex flex-col justify-between shrink-0 text-left transition-all duration-200 cursor-pointer select-none ${
+                    className={`w-28 sm:w-32 h-[68px] sm:h-[76px] p-2 sm:p-2.5 rounded-xl flex flex-col justify-between shrink-0 text-left transition-all duration-150 cursor-pointer select-none transform-gpu active:scale-95 ${
                       isActive
-                        ? 'bg-[#10b981] text-white shadow-[0_0_18px_rgba(16,185,129,0.35)] border border-emerald-400/50'
+                        ? 'bg-[#10b981] text-white shadow-[0_0_18px_rgba(16,185,129,0.35)] border border-emerald-400/50 scale-[1.02]'
                         : 'bg-black hover:bg-zinc-950 text-white border border-zinc-800 hover:border-zinc-700'
                     }`}
                   >
@@ -599,7 +599,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
         {isStayVisible && (
             <div
               id="tonight-recommended-stay-card"
-              className="p-2.5 sm:p-3 rounded-xl bg-black/95 dark:bg-black/95 backdrop-blur-md border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm transition-all"
+              className="p-2.5 sm:p-3 rounded-xl bg-[#0d0e12] border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-sm transition-all"
             >
               <div className="flex items-start gap-2.5 min-w-0">
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
@@ -728,7 +728,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                   id="btn-add-place-below-last-activity"
                   type="button"
                   onClick={() => setIsAddPlaceModalOpen(true)}
-                  className="w-full group py-4 px-5 rounded-2xl border-2 border-dashed border-emerald-500 hover:border-emerald-400 bg-black/95 dark:bg-black/95 backdrop-blur-2xl transition-all duration-200 flex items-center justify-between text-left shadow-2xl cursor-pointer ring-1 ring-emerald-500/30 hover:ring-emerald-500/60"
+                  className="w-full group py-4 px-5 rounded-2xl border-2 border-dashed border-emerald-500 hover:border-emerald-400 bg-[#0a0a0c] transition-all duration-200 flex items-center justify-between text-left shadow-2xl cursor-pointer ring-1 ring-emerald-500/30 hover:ring-emerald-500/60"
                 >
                   <div className="flex items-center gap-3.5">
                     <div className="w-11 h-11 rounded-xl bg-emerald-600 group-hover:bg-emerald-500 text-white flex items-center justify-center shadow-md transition-colors shrink-0">
@@ -770,7 +770,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             
             {/* Left Trip Highlights & Logistics Card */}
-            <div className="md:col-span-7 bg-black/95 dark:bg-black/95 backdrop-blur-2xl rounded-3xl p-6 shadow-2xl border border-zinc-800 space-y-4">
+            <div className="md:col-span-7 bg-[#0a0a0c] rounded-3xl p-6 shadow-2xl border border-zinc-800 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="text-base font-bold text-white">Trip Summary & Overview</h3>
                 <span className="text-xs font-semibold text-emerald-300 bg-emerald-950 px-2.5 py-1 rounded-full border border-emerald-800">
@@ -814,7 +814,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
             </div>
 
             {/* Right Preferences Blueprint */}
-            <div className="md:col-span-5 bg-black/95 dark:bg-black/95 backdrop-blur-2xl rounded-3xl p-6 shadow-2xl border border-zinc-800 space-y-4">
+            <div className="md:col-span-5 bg-[#0a0a0c] rounded-3xl p-6 shadow-2xl border border-zinc-800 space-y-4">
               <h3 className="text-base font-bold text-white">Personalization Blueprint</h3>
 
               <div className="space-y-3 text-xs">
@@ -887,7 +887,7 @@ export const ItineraryView: React.FC<ItineraryViewProps> = ({
                     onSelectDay(day.dayNumber);
                     setActiveTab('itinerary');
                   }}
-                  className="p-5 rounded-3xl bg-black/95 dark:bg-black/95 backdrop-blur-2xl border border-zinc-800 hover:border-emerald-500 shadow-2xl transition-all cursor-pointer space-y-3 group"
+                  className="p-5 rounded-3xl bg-[#0a0a0c] border border-zinc-800 hover:border-emerald-500 shadow-2xl transition-all cursor-pointer space-y-3 group"
                 >
                   <div className="flex items-center justify-between">
                     <span className="px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-xs font-bold">
