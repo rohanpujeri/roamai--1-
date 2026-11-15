@@ -1118,3 +1118,55 @@ div#root:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-
       rgba(var(--color-card, 255, 255, 255), 0.9) 100%
     );
 }
+
+/* ==========================================================================
+   Frontend Smoothness & 60fps Hardware Acceleration
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth GPU-accelerated image decoding */
+img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
+/* Virtualized-like rendering for heavy offscreen cards */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 280px;
+}
+
+/* Fast touch response on interactive elements */
+button, a, input, select, textarea, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Custom silky smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+

@@ -1362,12 +1362,13 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div
                     key={trip.id}
                     onClick={() => onOpenTrip(trip.id)}
-                    className="relative aspect-square overflow-hidden group cursor-pointer bg-zinc-900"
+                    className="cv-auto relative aspect-square overflow-hidden group cursor-pointer bg-zinc-900"
                   >
                     <img
                       src={trip.imageUrl}
                       alt={trip.destination}
-                      loading="eager"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
 
@@ -1378,7 +1379,7 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                         e.stopPropagation();
                         handleToggleCompleted(trip.id);
                       }}
-                      className="absolute top-1.5 left-1.5 z-10 px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1 shadow-md transition-all cursor-pointer backdrop-blur-md bg-emerald-500 hover:bg-emerald-600 text-white"
+                      className="absolute top-1.5 left-1.5 z-10 px-1.5 sm:px-2 py-0.5 rounded-md text-[9px] sm:text-[10px] font-extrabold flex items-center gap-1 shadow-md transition-all cursor-pointer bg-emerald-600/90 border border-emerald-400/30 text-white"
                       title="Completed trip (Click to unmark)"
                     >
                       <Check className="w-2.5 h-2.5 stroke-[3]" />
@@ -1468,13 +1469,14 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
                   <div
                     key={trail.id}
                     onClick={() => setActiveReelTrailId(trail.id)}
-                    className="relative aspect-[9/16] overflow-hidden group cursor-pointer bg-zinc-900"
+                    className="cv-auto relative aspect-[9/16] overflow-hidden group cursor-pointer bg-zinc-900"
                   >
                     {trail.posterUrl ? (
                       <img
                         src={trail.posterUrl}
                         alt={trail.title || trail.destination}
-                        loading="eager"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (

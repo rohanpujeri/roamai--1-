@@ -16,7 +16,7 @@ import {
   Plus
 } from 'lucide-react';
 import { Activity } from '../types';
-import { resolvePlaceImage, handleImageError } from '../utils/placeImages';
+import { resolvePlaceImage, handleImageError, optimizePlaceImageUrl } from '../utils/placeImages';
 
 interface ActivityCardProps {
   activity: Activity;
@@ -71,7 +71,7 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
   };
 
   return (
-    <div className={`bg-black dark:bg-black backdrop-blur-2xl rounded-2xl border transition-all duration-200 text-left overflow-hidden shadow-2xl hover:shadow-emerald-950/20 ${
+    <div className={`cv-auto bg-black dark:bg-black rounded-2xl border transition-all duration-200 text-left overflow-hidden shadow-2xl hover:shadow-emerald-950/20 ${
       activity.isUpdated
         ? 'border-teal-400 ring-2 ring-teal-400/30'
         : 'border-zinc-800 hover:border-zinc-700'
@@ -95,13 +95,18 @@ export const ActivityCard: React.FC<ActivityCardProps> = ({
           {/* Activity Image */}
           <div
             onClick={() => onOpenDetails(activity)}
-            className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden relative shrink-0 cursor-pointer group shadow-xs"
+            className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg overflow-hidden relative shrink-0 cursor-pointer group shadow-xs bg-neutral-900"
           >
             <img
-              src={activity.imageUrl && activity.imageUrl.startsWith('http') && !activity.imageUrl.includes('example.com')
-                ? activity.imageUrl
-                : resolvePlaceImage(activity.title, activity.category, activity.location)}
+              src={optimizePlaceImageUrl(
+                activity.imageUrl && activity.imageUrl.startsWith('http') && !activity.imageUrl.includes('example.com')
+                  ? activity.imageUrl
+                  : resolvePlaceImage(activity.title, activity.category, activity.location),
+                200
+              )}
               alt={activity.title}
+              loading="lazy"
+              decoding="async"
               onError={(e) => handleImageError(e, activity.category)}
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />

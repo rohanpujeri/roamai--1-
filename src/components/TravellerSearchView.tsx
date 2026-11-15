@@ -1306,12 +1306,13 @@ export const TravellerSearchView: React.FC<TravellerSearchViewProps> = ({
                     <div
                       key={tile.id}
                       onClick={() => setSelectedTile(tile)}
-                      className="relative aspect-[4/5] sm:aspect-square overflow-hidden cursor-pointer group bg-neutral-900 rounded-sm"
+                      className="cv-auto relative aspect-[4/5] sm:aspect-square overflow-hidden cursor-pointer group bg-neutral-900 rounded-sm"
                     >
                       {tile.imageUrl ? (
                         <img
                           src={tile.imageUrl}
                           alt={tile.title}
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"
                         />
@@ -1466,42 +1467,43 @@ export const TravellerSearchView: React.FC<TravellerSearchViewProps> = ({
                     <div
                       key={itinerary.id}
                       onClick={() => setSelectedItinerary(itinerary)}
-                      className="group relative rounded-2xl overflow-hidden bg-[#141419] border border-white/10 hover:border-emerald-500/50 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:shadow-2xl hover:shadow-emerald-950/20 cursor-pointer flex flex-col"
+                      className="cv-auto group relative rounded-2xl overflow-hidden bg-[#141419] border border-white/10 hover:border-emerald-500/50 shadow-xl transition-all duration-300 hover:scale-[1.01] hover:shadow-2xl hover:shadow-emerald-950/20 cursor-pointer flex flex-col will-change-transform"
                     >
                       {/* Image Header with floating badges */}
                       <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900">
                         <img
                           src={itinerary.heroImage}
                           alt={itinerary.title}
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           loading="lazy"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
 
-                        {/* Top Badges */}
+                        {/* Top Badges (optimized with crisp GPU-friendly solid-translucent layers) */}
                         <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15 shadow-sm">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-black/80 px-2.5 py-1 rounded-full border border-white/15 shadow-sm">
                               <Calendar className="w-3 h-3 text-emerald-400" />
                               {itinerary.durationDays} Days
                             </span>
                             {itinerary.sourceBadge === 'Trending on Trails' ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-950/80 backdrop-blur-md px-2 py-0.5 rounded-full border border-amber-600/40 shadow-sm">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-300 bg-amber-950/90 px-2 py-0.5 rounded-full border border-amber-600/40 shadow-sm">
                                 <Flame className="w-3 h-3 text-amber-400" />
                                 {itinerary.trailCount ? `${itinerary.trailCount} Trails` : 'On Trails'}
                               </span>
                             ) : itinerary.sourceBadge === 'My Trip' ? (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-300 bg-teal-950/80 backdrop-blur-md px-2 py-0.5 rounded-full border border-teal-500/40 shadow-sm">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-300 bg-teal-950/90 px-2 py-0.5 rounded-full border border-teal-500/40 shadow-sm">
                                 My Trip
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-300 bg-indigo-950/80 backdrop-blur-md px-2 py-0.5 rounded-full border border-indigo-500/40 shadow-sm">
+                              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-indigo-300 bg-indigo-950/90 px-2 py-0.5 rounded-full border border-indigo-500/40 shadow-sm">
                                 <Sparkles className="w-3 h-3 text-indigo-400" />
                                 AI Trend
                               </span>
                             )}
                           </div>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-950/80 backdrop-blur-md px-2.5 py-1 rounded-full border border-emerald-700/50 shadow-sm shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-950/90 px-2.5 py-1 rounded-full border border-emerald-700/50 shadow-sm shrink-0">
                             {itinerary.estimatedBudget}
                           </span>
                         </div>

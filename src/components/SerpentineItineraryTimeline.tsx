@@ -14,7 +14,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { Activity, Trip } from '../types';
-import { resolvePlaceImage, handleImageError } from '../utils/placeImages';
+import { resolvePlaceImage, handleImageError, optimizePlaceImageUrl } from '../utils/placeImages';
 
 interface SerpentineItineraryTimelineProps {
   activities: Activity[];
@@ -550,12 +550,14 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
                   ? vehicleConfig.freeCostLabel
                   : `${currency} ${activity.estimatedCost.toLocaleString()}`;
 
-              const placeImg =
+              const placeImg = optimizePlaceImageUrl(
                 activity.imageUrl &&
                 activity.imageUrl.startsWith('http') &&
                 !activity.imageUrl.includes('example.com')
                   ? activity.imageUrl
-                  : resolvePlaceImage(activity.title, activity.category, activity.location);
+                  : resolvePlaceImage(activity.title, activity.category, activity.location),
+                480
+              );
 
               const proTipText =
                 activity.recommendationReason ||
@@ -565,7 +567,7 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
               return (
                 <div
                   key={activity.id}
-                  className="relative flex items-center justify-between"
+                  className="cv-auto relative flex items-center justify-between"
                   style={{ height: `${ROW_HEIGHT}px` }}
                 >
                   {/* -------------------------------------------------------- */}
@@ -589,12 +591,14 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
                           <img
                             src={placeImg}
                             alt={activity.title}
+                            loading="lazy"
+                            decoding="async"
                             onError={(e) => handleImageError(e, activity.category)}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity" />
                           <div className="absolute bottom-1 sm:bottom-2.5 left-0.5 sm:left-3 right-0.5 sm:right-3 text-center">
-                            <span className="text-[7px] sm:text-[10px] font-extrabold px-1 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-emerald-300 border border-emerald-500/40 truncate max-w-full inline-block">
+                            <span className="text-[7px] sm:text-[10px] font-extrabold px-1 py-0.5 rounded-full bg-black/85 text-emerald-300 border border-emerald-500/40 truncate max-w-full inline-block">
                               {activity.location || activity.category}
                             </span>
                           </div>
@@ -840,12 +844,14 @@ export const SerpentineItineraryTimeline: React.FC<SerpentineItineraryTimelinePr
                           <img
                             src={placeImg}
                             alt={activity.title}
+                            loading="lazy"
+                            decoding="async"
                             onError={(e) => handleImageError(e, activity.category)}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity" />
                           <div className="absolute bottom-1 sm:bottom-2.5 left-0.5 sm:left-3 right-0.5 sm:right-3 text-center">
-                            <span className="text-[7px] sm:text-[10px] font-extrabold px-1 py-0.5 rounded-full bg-black/80 backdrop-blur-md text-amber-300 border border-amber-500/40 truncate max-w-full inline-block">
+                            <span className="text-[7px] sm:text-[10px] font-extrabold px-1 py-0.5 rounded-full bg-black/85 text-amber-300 border border-amber-500/40 truncate max-w-full inline-block">
                               {activity.location || activity.category}
                             </span>
                           </div>

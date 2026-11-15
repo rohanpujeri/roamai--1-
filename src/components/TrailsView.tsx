@@ -544,7 +544,7 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
         setCurrentIndex(0);
       }
       setSlideState('idle');
-    }, 150);
+    }, 180);
   };
 
   const handlePrevReel = () => {
@@ -562,7 +562,7 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
         setCurrentIndex(trails.length - 1);
       }
       setSlideState('idle');
-    }, 150);
+    }, 180);
   };
 
   const togglePlay = () => {
@@ -1016,15 +1016,17 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
             <img
               src={effectivePoster}
               alt=""
+              decoding="async"
               className="w-full h-full object-cover opacity-25 scale-105"
-              style={{ filter: 'blur(10px)', transform: 'translateZ(0)' }}
+              style={{ filter: 'blur(14px)', transform: 'translate3d(0, 0, 0)', willChange: 'filter' }}
             />
           </div>
 
           {/* Video or Image Media Player with Smooth Slide Transition */}
           <div
-            className="absolute inset-0 z-10 w-full h-full flex items-center justify-center transition-all duration-150 ease-out"
+            className="absolute inset-0 z-10 w-full h-full flex items-center justify-center"
             style={{
+              transition: 'transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease',
               transform: slideState === 'sliding-up'
                 ? 'translate3d(0, -6%, 0) scale(0.97)'
                 : slideState === 'sliding-down'
@@ -1046,6 +1048,8 @@ export const TrailsView: React.FC<TrailsViewProps> = ({
                 <img
                   src={activeMediaUrl || effectivePoster || activeReel.mediaUrl}
                   alt={activeReel.caption}
+                  decoding="async"
+                  fetchPriority="high"
                   className={`w-full h-full ${isContain ? 'object-contain' : 'object-cover'} select-none`}
                   style={{ width: '100%', height: '100%', objectFit: isContain ? 'contain' : 'cover' }}
                 />
