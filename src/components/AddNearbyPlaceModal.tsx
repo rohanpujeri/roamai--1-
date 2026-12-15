@@ -216,13 +216,14 @@ export const AddNearbyPlaceModal: React.FC<AddNearbyPlaceModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="fixed inset-0 z-50 bg-slate-950/80 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 15 }}
+          initial={{ opacity: 0, scale: 0.96, y: 12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 15 }}
-          transition={{ duration: 0.2 }}
-          className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col text-left"
+          exit={{ opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          style={{ willChange: 'transform, opacity' }}
+          className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col text-left transform-gpu"
         >
           {/* Header */}
           <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/90 flex items-start justify-between gap-4">
@@ -409,11 +410,13 @@ export const AddNearbyPlaceModal: React.FC<AddNearbyPlaceModalProps> = ({
                           <img
                             src={rec.imageUrl}
                             alt={rec.title}
+                            loading="lazy"
+                            decoding="async"
                             onError={(e) => handleImageError(e, rec.category)}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                           {rec.badge && (
-                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 backdrop-blur-xs text-[10px] font-bold text-white uppercase tracking-wider">
+                            <span className="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/90 text-[10px] font-bold text-white uppercase tracking-wider">
                               {rec.badge}
                             </span>
                           )}

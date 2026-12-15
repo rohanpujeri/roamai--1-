@@ -84,8 +84,8 @@ export const ReplaceActivityModal: React.FC<ReplaceActivityModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col text-left animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 modal-backdrop flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 max-h-[92vh] flex flex-col text-left modal-panel transform-gpu">
         
         {/* Header Bar */}
         <div className="p-5 sm:p-6 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900 flex items-start justify-between gap-4">
@@ -184,11 +184,13 @@ export const ReplaceActivityModal: React.FC<ReplaceActivityModalProps> = ({
                           ? option.imageUrl
                           : resolvePlaceImage(option.title, option.category, option.location, destination)}
                         alt={option.title}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => handleImageError(e, option.category)}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-1 left-1">
-                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-900/80 text-white backdrop-blur-xs">
+                        <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-900/90 text-white">
                           {option.category}
                         </span>
                       </div>

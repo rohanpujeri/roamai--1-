@@ -32,8 +32,8 @@ export const ActivityDetailsModal: React.FC<ActivityDetailsModalProps> = ({
   if (!activity) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col text-left">
+    <div className="fixed inset-0 z-50 bg-slate-950/80 modal-backdrop flex items-center justify-center p-4">
+      <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col text-left modal-panel transform-gpu">
         {/* Modal Image Banner */}
         <div className="relative h-56 shrink-0">
           <img
@@ -41,6 +41,7 @@ export const ActivityDetailsModal: React.FC<ActivityDetailsModalProps> = ({
               ? activity.imageUrl
               : resolvePlaceImage(activity.title, activity.category, activity.location)}
             alt={activity.title}
+            decoding="async"
             onError={(e) => handleImageError(e, activity.category)}
             className="w-full h-full object-cover"
           />

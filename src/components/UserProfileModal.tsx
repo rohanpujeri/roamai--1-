@@ -118,12 +118,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const userInitial = getUserInitial(fullName, user?.email);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 modal-backdrop">
       {/* Click outside to close */}
       <div className="absolute inset-0" onClick={onClose} />
 
       <div 
-        className="relative w-full max-w-lg bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden z-10 text-white animate-scaleUp"
+        className="relative w-full max-w-lg bg-zinc-950 border border-zinc-800 rounded-3xl shadow-2xl overflow-hidden z-10 text-white modal-panel transform-gpu"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Hero Banner with Accent Gradient */}
@@ -133,7 +133,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             background: `linear-gradient(135deg, ${currentTheme.primaryColor}cc, #09090b)`
           }}
         >
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/40 backdrop-blur-md border border-white/10 text-[11px] font-bold text-white">
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-white/10 text-[11px] font-bold text-white">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
             <span>TripWise Verified Account</span>
           </div>

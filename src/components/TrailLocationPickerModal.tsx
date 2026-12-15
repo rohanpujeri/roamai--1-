@@ -476,11 +476,11 @@ export const TrailLocationPickerModal: React.FC<TrailLocationPickerModalProps> =
     <div
       data-cover-action="true"
       data-location-action="true"
-      className="fixed inset-0 z-[999999] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200"
+      className="fixed inset-0 z-[999999] bg-black/85 modal-backdrop flex items-center justify-center p-3 sm:p-5"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl max-h-[92vh] bg-[#141418] border border-white/10 rounded-3xl shadow-2xl flex flex-col text-white overflow-hidden"
+        className="w-full max-w-xl max-h-[92vh] bg-[#141418] border border-white/10 rounded-3xl shadow-2xl flex flex-col text-white overflow-hidden modal-panel transform-gpu"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -660,7 +660,7 @@ export const TrailLocationPickerModal: React.FC<TrailLocationPickerModalProps> =
                     value={searchQuery}
                     onChange={handleSearchInputChange}
                     placeholder="Search place on map..."
-                    className="w-full bg-[#18181fd9] backdrop-blur-md border border-white/20 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-400 focus:outline-hidden focus:border-emerald-500 shadow-xl"
+                    className="w-full bg-[#18181ff2] border border-white/20 rounded-xl pl-9 pr-8 py-2.5 text-xs sm:text-sm text-white placeholder:text-zinc-400 focus:outline-hidden focus:border-emerald-500 shadow-xl"
                   />
                   {searchQuery && (
                     <button
@@ -703,7 +703,7 @@ export const TrailLocationPickerModal: React.FC<TrailLocationPickerModalProps> =
                   type="button"
                   onClick={handleLocateMe}
                   title="Use current GPS location"
-                  className="w-10 h-10 rounded-xl bg-[#18181fd9] backdrop-blur-md border border-white/20 hover:bg-white/20 text-white flex items-center justify-center shadow-xl cursor-pointer transition-all active:scale-95 shrink-0"
+                  className="w-10 h-10 rounded-xl bg-[#18181ff2] border border-white/20 hover:bg-white/20 text-white flex items-center justify-center shadow-xl cursor-pointer transition-all active:scale-95 shrink-0"
                 >
                   <Navigation className="w-4 h-4 text-emerald-400" />
                 </button>
@@ -719,7 +719,7 @@ export const TrailLocationPickerModal: React.FC<TrailLocationPickerModalProps> =
 
                 {/* Pin instructions floating pill */}
                 <div className="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-none z-[1000]">
-                  <div className="px-3.5 py-1.5 rounded-full bg-black/80 backdrop-blur-md border border-white/15 text-[11px] text-zinc-200 font-medium shadow-2xl flex items-center gap-1.5">
+                  <div className="px-3.5 py-1.5 rounded-full bg-black/90 border border-white/15 text-[11px] text-zinc-200 font-medium shadow-2xl flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                     <span>Tap anywhere on the map to place pin</span>
                   </div>

@@ -54,13 +54,13 @@ export const DeleteAccountModal: React.FC<DeleteAccountModalProps> = ({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-black/85 modal-backdrop"
       onClick={() => {
         if (!isDeleting) onClose();
       }}
     >
       <div
-        className="w-full max-w-md bg-zinc-950 border border-red-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl text-left relative overflow-hidden animate-scale-up"
+        className="w-full max-w-md bg-zinc-950 border border-red-500/30 rounded-3xl p-6 sm:p-7 shadow-2xl text-left relative overflow-hidden modal-panel transform-gpu"
         onClick={(e) => e.stopPropagation()}
         style={{
           boxShadow: '0 25px 50px -12px rgba(239, 68, 68, 0.25)'
