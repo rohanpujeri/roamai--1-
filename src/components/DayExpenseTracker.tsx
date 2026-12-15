@@ -182,7 +182,7 @@ export const DayExpenseTracker: React.FC<DayExpenseTrackerProps> = ({
   };
 
   return (
-    <div className={`bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-xl border border-white/80 dark:border-white/15 transition-all ${className}`}>
+    <div className={`bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border border-white/80 dark:border-white/15 transition-all ${className}`}>
       {/* Header: Budget vs Actual Comparison */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
         <div className="space-y-1">

@@ -38,7 +38,7 @@ export const MyTripsView: React.FC<MyTripsViewProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6 text-left max-w-6xl mx-auto">
       {/* Header */}
-      <div className="p-3.5 sm:p-5 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-md">
+      <div className="p-3.5 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-white/60 dark:border-white/10 shadow-md">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
           <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -55,7 +55,7 @@ export const MyTripsView: React.FC<MyTripsViewProps> = ({
 
       {/* Empty State */}
       {trips.length === 0 && (
-        <div className="p-12 text-center rounded-3xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl border border-white/60 dark:border-white/10 shadow-xl space-y-4 max-w-lg mx-auto">
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-slate-900 border border-white/60 dark:border-white/10 shadow-xl space-y-4 max-w-lg mx-auto">
           <div className="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto shadow-inner">
             <Sparkles className="w-8 h-8" />
           </div>
@@ -81,7 +81,7 @@ export const MyTripsView: React.FC<MyTripsViewProps> = ({
           return (
             <div
               key={trip.id}
-              className={`bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl rounded-3xl overflow-hidden border transition-all flex flex-col justify-between group shadow-xl hover:shadow-2xl ${
+              className={`cv-auto bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border transition-all flex flex-col justify-between group shadow-xl hover:shadow-2xl ${
                 isActive ? 'border-emerald-500 ring-2 ring-emerald-500/30' : 'border-white/80 dark:border-white/15 hover:border-white'
               }`}
             >
@@ -90,6 +90,8 @@ export const MyTripsView: React.FC<MyTripsViewProps> = ({
                 <img
                   src={trip.heroImage}
                   alt={trip.destination}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
@@ -110,7 +112,7 @@ export const MyTripsView: React.FC<MyTripsViewProps> = ({
 
               {/* Trip Summary Details */}
               <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
-                <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/60 text-center backdrop-blur-xs">
+                <div className="grid grid-cols-3 gap-2 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/60 text-center">
                   <div>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium block">Duration</span>
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-100">{trip.durationDays} Days</span>

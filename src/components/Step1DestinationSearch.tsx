@@ -416,7 +416,7 @@ export const Step1DestinationSearch: React.FC<Step1DestinationSearchProps> = ({
                 if (predictions.length > 0) setIsDropdownOpen(true);
               }}
               placeholder="Search destination, city, or address..."
-              className="w-full pl-12 pr-10 py-3.5 sm:py-4 rounded-2xl bg-white/95 dark:bg-[#0e101f]/95 backdrop-blur-xl border border-slate-200/90 dark:border-[#A0BDDB]/20 focus:border-[#A0BDDB] dark:focus:border-[#A0BDDB] focus:ring-4 focus:ring-[#A0BDDB]/20 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm sm:text-base font-semibold shadow-2xl transition-all outline-none"
+              className="w-full pl-12 pr-10 py-3.5 sm:py-4 rounded-2xl bg-white dark:bg-[#0e101f] border border-slate-200/90 dark:border-[#A0BDDB]/20 focus:border-[#A0BDDB] dark:focus:border-[#A0BDDB] focus:ring-4 focus:ring-[#A0BDDB]/20 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 text-sm sm:text-base font-semibold shadow-2xl transition-all outline-none"
             />
 
             {searchInput && (
@@ -438,7 +438,7 @@ export const Step1DestinationSearch: React.FC<Step1DestinationSearchProps> = ({
             onClick={handleLocateMe}
             disabled={isLocatingUser}
             title="Pin My Current GPS Location"
-            className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-white/95 dark:bg-[#0e101f]/95 backdrop-blur-xl border border-slate-200/90 dark:border-[#A0BDDB]/20 hover:bg-[#A0BDDB]/10 text-slate-700 dark:text-[#A0BDDB] flex items-center justify-center shadow-2xl transition-all active:scale-95 cursor-pointer shrink-0"
+            className="w-12 h-12 sm:w-13 sm:h-13 rounded-2xl bg-white dark:bg-[#0e101f] border border-slate-200/90 dark:border-[#A0BDDB]/20 hover:bg-[#A0BDDB]/10 text-slate-700 dark:text-[#A0BDDB] flex items-center justify-center shadow-2xl transition-all active:scale-95 cursor-pointer shrink-0 transform-gpu"
           >
             {isLocatingUser ? (
               <Loader2 className="w-5 h-5 animate-spin text-[#A0BDDB]" />
@@ -450,7 +450,7 @@ export const Step1DestinationSearch: React.FC<Step1DestinationSearchProps> = ({
 
         {/* 2. AUTOCOMPLETE SUGGESTIONS DROPDOWN */}
         {isDropdownOpen && predictions.length > 0 && (
-          <div className="w-full bg-white/98 dark:bg-[#0e101f]/98 backdrop-blur-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-[#A0BDDB]/20 overflow-hidden z-30 max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-white/10 animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="w-full bg-white dark:bg-[#0e101f] rounded-2xl shadow-2xl border border-slate-200 dark:border-[#A0BDDB]/20 overflow-hidden z-30 max-h-64 overflow-y-auto divide-y divide-slate-100 dark:divide-white/10 animate-in fade-in slide-in-from-top-2 duration-150">
             {predictions.map((item) => (
               <button
                 key={item.placeId}
@@ -559,7 +559,7 @@ export const Step1DestinationSearch: React.FC<Step1DestinationSearchProps> = ({
         {selectedPlace ? (
           <div
             id="selected-destination-card"
-            className="w-full max-w-lg p-3 sm:p-4 rounded-2xl bg-white/95 dark:bg-[#0e101f]/95 backdrop-blur-2xl border border-[#A0BDDB]/40 shadow-2xl flex items-center justify-between gap-3 pointer-events-auto animate-in fade-in slide-in-from-bottom-3 duration-200"
+            className="w-full max-w-lg p-3 sm:p-4 rounded-2xl bg-white dark:bg-[#0e101f] border border-[#A0BDDB]/40 shadow-2xl flex items-center justify-between gap-3 pointer-events-auto animate-in fade-in slide-in-from-bottom-3 duration-200"
           >
             <div className="flex items-center gap-3 min-w-0">
               <div className="p-2.5 rounded-xl bg-[#A0BDDB] text-[#080813] shadow-md shrink-0">
@@ -593,7 +593,7 @@ export const Step1DestinationSearch: React.FC<Step1DestinationSearchProps> = ({
             </button>
           </div>
         ) : (
-          <div className="bg-white/95 dark:bg-[#0e101f]/95 backdrop-blur-xl px-4 py-2.5 rounded-full shadow-2xl border border-slate-200/80 dark:border-[#A0BDDB]/20 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 pointer-events-auto animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-[#0e101f] px-4 py-2.5 rounded-full shadow-2xl border border-slate-200/80 dark:border-[#A0BDDB]/20 flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 pointer-events-auto animate-in fade-in duration-200">
             <Compass className="w-4 h-4 text-[#A0BDDB] animate-spin" style={{ animationDuration: '8s' }} />
             <span>Search above or tap anywhere on the map to pin destination</span>
           </div>

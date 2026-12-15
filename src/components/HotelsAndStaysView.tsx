@@ -271,7 +271,7 @@ export const HotelsAndStaysView: React.FC<HotelsAndStaysViewProps> = ({
       </div>
 
       {/* Interactive Controls: Day Filter, Category Filter, and Budget Tier Switcher */}
-      <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-5 text-white">
+      <div className="bg-[#0a0a0c] rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-5 text-white">
 
         {/* Row 1: Locked Budget Tier Badge & Search Bar */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-slate-800">
@@ -457,7 +457,7 @@ export const HotelsAndStaysView: React.FC<HotelsAndStaysViewProps> = ({
               return (
                 <div
                   key={hotel.id}
-                  className={`rounded-3xl overflow-hidden bg-black/95 backdrop-blur-2xl border transition-all duration-300 flex flex-col justify-between shadow-2xl text-white ${isSelectedForAnyDay
+                  className={`cv-auto rounded-3xl overflow-hidden bg-[#0a0a0c] border transition-all duration-300 flex flex-col justify-between shadow-2xl text-white ${isSelectedForAnyDay
                     ? 'border-emerald-500 ring-2 ring-emerald-500/20'
                     : 'border-zinc-800 hover:border-zinc-700'
                     }`}
@@ -470,16 +470,17 @@ export const HotelsAndStaysView: React.FC<HotelsAndStaysViewProps> = ({
                         alt={hotel.name}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/30" />
 
                       {/* Top Badges */}
                       <div className="absolute top-3 left-3 flex flex-wrap items-center gap-1.5">
-                        <span className="px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-[11px] font-bold border border-white/20">
+                        <span className="px-2.5 py-1 rounded-full bg-slate-900/95 text-white text-[11px] font-bold border border-white/20">
                           {hotel.category}
                         </span>
                         {hotel.dayNumber && (
-                          <span className="px-2.5 py-1 rounded-full bg-emerald-600/90 backdrop-blur-md text-white text-[11px] font-extrabold border border-emerald-400/40">
+                          <span className="px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-extrabold border border-emerald-400/40">
                             Day {hotel.dayNumber} Stay
                           </span>
                         )}

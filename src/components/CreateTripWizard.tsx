@@ -969,7 +969,7 @@ export const CreateTripWizard: React.FC<CreateTripWizardProps> = ({
     <div className="min-h-screen bg-transparent py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-4xl mx-auto">
         {/* Top Header & Progress */}
-        <div className="wizard-container-card bg-white/90 dark:bg-[#0e101f]/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80 dark:border-[#A0BDDB]/20 mb-6">
+        <div className="wizard-container-card bg-white dark:bg-[#0e101f] rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/80 dark:border-[#A0BDDB]/20 mb-6">
           <div className="flex items-center justify-between mb-6">
             <button
               onClick={handleBack}
@@ -1047,7 +1047,7 @@ export const CreateTripWizard: React.FC<CreateTripWizardProps> = ({
         </div>
 
         {/* Wizard Step Content */}
-        <div className={`wizard-step-card bg-white/90 dark:bg-[#0e101f]/95 backdrop-blur-2xl rounded-3xl ${currentStep === 1 ? 'p-0 overflow-hidden' : 'p-6 sm:p-8'} shadow-2xl border border-white/80 dark:border-[#A0BDDB]/20 mb-6 text-left`}>
+        <div className={`wizard-step-card bg-white dark:bg-[#0e101f] rounded-3xl ${currentStep === 1 ? 'p-0 overflow-hidden' : 'p-6 sm:p-8'} shadow-2xl border border-white/80 dark:border-[#A0BDDB]/20 mb-6 text-left`}>
           <ErrorBoundary name="WizardStepContent">
             <AnimatePresence mode="wait">
               {/* STEP 1: DESTINATION INTERACTIVE MAP SEARCH */}
@@ -2132,7 +2132,7 @@ export const CreateTripWizard: React.FC<CreateTripWizardProps> = ({
         </div>
 
         {/* Bottom Actions Sticky Floating Bar */}
-        <div className="sticky bottom-4 z-30 bg-white/95 dark:bg-[#0e101f]/95 backdrop-blur-2xl p-4 sm:p-5 rounded-3xl border border-white/80 dark:border-[#A0BDDB]/20 shadow-2xl flex items-center justify-between gap-4 mt-6">
+        <div className="sticky bottom-4 z-30 bg-white dark:bg-[#0e101f] p-4 sm:p-5 rounded-3xl border border-white/80 dark:border-[#A0BDDB]/20 shadow-2xl flex items-center justify-between gap-4 mt-6">
           {currentStep > 1 ? (
             <button
               id="wizard-back-btn"

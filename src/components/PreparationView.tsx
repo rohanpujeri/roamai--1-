@@ -104,7 +104,7 @@ export const PreparationView: React.FC<PreparationViewProps> = ({
         
         {/* Left Column: Packing Checklist */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-5 text-white">
+          <div className="bg-[#0a0a0c] rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-5 text-white">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-800 flex items-center justify-center font-bold shrink-0">
@@ -241,7 +241,7 @@ export const PreparationView: React.FC<PreparationViewProps> = ({
         <div className="lg:col-span-5 space-y-6">
           
           {/* Government & Official Requirements */}
-          <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-4 text-white">
+          <div className="bg-[#0a0a0c] rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-4 text-white">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-amber-950 text-amber-300 border border-amber-800 flex items-center justify-center font-bold shrink-0">
                 <ShieldCheck className="w-5 h-5" />
@@ -315,7 +315,7 @@ export const PreparationView: React.FC<PreparationViewProps> = ({
           </div>
 
           {/* Things to Book Checklist */}
-          <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-4 text-white">
+          <div className="bg-[#0a0a0c] rounded-3xl p-5 sm:p-6 shadow-2xl border border-zinc-800 space-y-4 text-white">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-teal-950 text-teal-300 border border-teal-800 flex items-center justify-center font-bold shrink-0">
                 <CalendarCheck className="w-5 h-5" />

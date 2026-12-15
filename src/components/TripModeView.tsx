@@ -189,7 +189,7 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
   return (
     <div className="min-h-screen bg-slate-900 text-white pb-24 text-left">
       {/* Top Mobile/Desktop Status Bar */}
-      <div className="bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/90 shadow-md sticky top-0 z-30 px-3.5 sm:px-6 py-2">
+      <div className="bg-slate-950 border-b border-slate-800/90 shadow-md sticky top-0 z-30 px-3.5 sm:px-6 py-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
           {/* Left: Live Status & Destination */}
           <div className="flex items-center gap-2 min-w-0 shrink-0">
@@ -265,7 +265,7 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
         {activeSubView === 'budget' ? (
           <div className="space-y-6 pb-24">
             {/* Top Dedicated Budget Page Header */}
-            <div className="bg-slate-900/95 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl backdrop-blur-2xl flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-slate-900 border border-slate-700/80 rounded-3xl p-5 sm:p-6 shadow-2xl flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <button
                   id="back-to-timeline-btn"
@@ -349,14 +349,14 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
         ) : (
           <div className="max-w-4xl mx-auto space-y-4 sm:space-y-6 pb-24">
             {/* Day Selector Pills Container */}
-            <div className="p-2 rounded-2xl bg-slate-950/90 backdrop-blur-xl border border-slate-700/90 shadow-xl flex items-center gap-2 overflow-x-auto scrollbar-none">
+            <div className="p-2 rounded-2xl bg-slate-950 border border-slate-700/90 shadow-xl flex items-center gap-2 overflow-x-auto scrollbar-none">
               {trip.days.map((day) => {
                 const isActive = day.dayNumber === activeDayNumber;
                 return (
                   <button
                     key={day.dayNumber}
                     onClick={() => onSelectDay(day.dayNumber)}
-                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center cursor-pointer ${
+                    className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center cursor-pointer transform-gpu active:scale-95 ${
                       isActive
                         ? 'bg-emerald-400 text-slate-950 shadow-lg shadow-emerald-500/30 font-black scale-[1.02]'
                         : 'bg-slate-900/90 text-slate-200 hover:text-white hover:bg-slate-800 border border-slate-700/80 font-bold'
@@ -468,7 +468,7 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
                 </div>
               </div>
             ) : activeCardActivity ? (
-              <div className="bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-4 sm:p-5 border border-slate-750 shadow-2xl relative overflow-hidden space-y-3.5 text-left">
+              <div className="bg-slate-900 rounded-3xl p-4 sm:p-5 border border-slate-750 shadow-2xl relative overflow-hidden space-y-3.5 text-left">
                 {/* Top status bar */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -501,6 +501,7 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
                       ? activeCardActivity.imageUrl
                       : resolvePlaceImage(activeCardActivity.title, activeCardActivity.category, activeCardActivity.location, trip.destination)}
                     alt={activeCardActivity.title}
+                    decoding="async"
                     onError={(e) => handleImageError(e, activeCardActivity.category)}
                     className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-2 border-emerald-500/40 shrink-0 shadow-md"
                   />
@@ -631,7 +632,7 @@ export const TripModeView: React.FC<TripModeViewProps> = ({
 
             {/* TODAY'S ROUTE SEQUENCE CHECKLIST */}
             {activities.length > 0 && (
-              <div className="bg-slate-950/90 backdrop-blur-xl rounded-3xl p-5 border border-slate-700/80 shadow-2xl space-y-3">
+              <div className="bg-slate-950 rounded-3xl p-5 border border-slate-700/80 shadow-2xl space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>

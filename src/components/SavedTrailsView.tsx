@@ -177,7 +177,7 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
               <div
                 key={trail.id}
                 onClick={() => setActivePlaybackTrail(trail)}
-                className="group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900/90 border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer flex flex-col aspect-[9/14]"
+                className="cv-auto group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-zinc-900/95 border border-white/10 hover:border-white/25 shadow-xl transition-all duration-300 hover:scale-[1.02] cursor-pointer flex flex-col aspect-[9/14] transform-gpu"
               >
                 {/* Visual Media Background */}
                 <div className="absolute inset-0 bg-zinc-950 overflow-hidden">
@@ -185,6 +185,8 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
                     <img
                       src={previewImage}
                       alt={trail.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   ) : trail.mediaType === 'video' && trailMedia ? (
@@ -206,10 +208,12 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
 
                 {/* Top Overlay Row: Creator + Unsave Button */}
                 <div className="relative z-10 p-3 flex items-center justify-between">
-                  <div className="flex items-center gap-2 min-w-0 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+                  <div className="flex items-center gap-2 min-w-0 bg-black/80 px-2.5 py-1 rounded-full border border-white/15">
                     <img
                       src={sanitizeAvatarUrl(trail.creator?.avatarUrl) || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100'}
                       alt={trail.creator?.name || 'Creator'}
+                      loading="lazy"
+                      decoding="async"
                       className="w-5 h-5 rounded-full object-cover ring-1 ring-white/50 shrink-0"
                     />
                     <span className="text-[11px] font-bold text-white truncate max-w-[100px]">
@@ -220,7 +224,7 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
                   <button
                     type="button"
                     onClick={(e) => handleUnsave(e, trail.id)}
-                    className="w-8 h-8 rounded-full bg-black/60 hover:bg-red-500/80 backdrop-blur-md border border-white/20 text-amber-400 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-lg active:scale-90"
+                    className="w-8 h-8 rounded-full bg-black/80 hover:bg-red-500/90 border border-white/20 text-amber-400 hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-lg active:scale-90"
                     title="Remove from Saved Trails"
                     aria-label="Unsave trail"
                   >
@@ -230,7 +234,7 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
 
                 {/* Center Play Icon on Hover */}
                 <div className="relative z-10 flex-1 flex items-center justify-center pointer-events-none">
-                  <div className="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 shadow-2xl">
+                  <div className="w-12 h-12 rounded-full bg-black/70 border border-white/30 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 shadow-2xl">
                     <Play className="w-6 h-6 fill-white ml-0.5" />
                   </div>
                 </div>
@@ -238,7 +242,7 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
                 {/* Bottom Metadata */}
                 <div className="relative z-10 p-3 sm:p-4 space-y-2">
                   {trail.destination && (
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-[10px] sm:text-xs font-bold text-white">
+                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/75 border border-white/20 text-[10px] sm:text-xs font-bold text-white">
                       <MapPin className="w-3 h-3 text-emerald-400 shrink-0" />
                       <span className="truncate max-w-[150px]">{trail.destination}</span>
                     </div>
@@ -286,11 +290,11 @@ export const SavedTrailsView: React.FC<SavedTrailsViewProps> = ({
       {/* Fullscreen Video Playback Modal */}
       {activePlaybackTrail && (
         <div 
-          className="fixed inset-0 z-[150] bg-black/90 backdrop-blur-xl flex items-center justify-center p-2 sm:p-4"
+          className="fixed inset-0 z-[150] bg-black/95 modal-backdrop flex items-center justify-center p-2 sm:p-4"
           onClick={() => setActivePlaybackTrail(null)}
         >
           <div 
-            className="relative w-full max-w-sm sm:max-w-md aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 flex flex-col"
+            className="relative w-full max-w-sm sm:max-w-md aspect-[9/16] bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20 flex flex-col modal-panel transform-gpu"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Ambient Blurred Backdrop for non-9:16 aspect ratios */}
