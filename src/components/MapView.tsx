@@ -35,6 +35,51 @@ import {
   buildGoogleMapsMultiStopUrl
 } from '../utils/mapUtils';
 
+interface MapStopMarkerProps {
+  index: number;
+  title: string;
+  coord: { lat: number; lng: number };
+  isSelected: boolean;
+  pinBg: string;
+  onSelect: (index: number) => void;
+}
+
+/** Memoized map pin marker so tapping one stop doesn't re-render unaffected markers. */
+const MapStopMarker: React.FC<MapStopMarkerProps> = React.memo(({
+  index,
+  title,
+  coord,
+  isSelected,
+  pinBg,
+  onSelect,
+}) => (
+  <AdvancedMarker
+    position={coord}
+    title={`${index + 1}. ${title}`}
+    onClick={() => onSelect(index)}
+    zIndex={isSelected ? 100 : 10 + index}
+  >
+    <div
+      className={`relative cursor-pointer transition-transform duration-200 transform-gpu ${
+        isSelected ? 'scale-125 z-50' : 'hover:scale-110'
+      }`}
+    >
+      <Pin
+        background={isSelected ? '#059669' : pinBg}
+        borderColor="#ffffff"
+        glyphColor="#ffffff"
+        scale={isSelected ? 1.25 : 1.0}
+      >
+        <span className="text-[11px] font-black text-white">{index + 1}</span>
+      </Pin>
+
+      {isSelected && (
+        <span className="absolute -inset-1 rounded-full bg-emerald-400/30 animate-ping pointer-events-none" />
+      )}
+    </div>
+  </AdvancedMarker>
+));
+
 interface MapViewProps {
   trip: Trip;
   activeDayNumber: number;
@@ -103,7 +148,7 @@ export const MapView: React.FC<MapViewProps> = ({
   return (
     <div className="space-y-6 text-left max-w-7xl mx-auto">
       {/* Top Header & Day Navigation */}
-      <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-4 sm:p-6 shadow-2xl border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
+      <div className="bg-[#0a0a0c] rounded-3xl p-4 sm:p-6 shadow-2xl border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
         <div>
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
@@ -130,7 +175,7 @@ export const MapView: React.FC<MapViewProps> = ({
                   setSelectedPinIndex(0);
                   setShowInfoWindow(true);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 cursor-pointer transform-gpu active:scale-95 ${
                   day.dayNumber === activeDayNumber
                     ? 'bg-emerald-600 text-white shadow-md'
                     : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800'
@@ -170,7 +215,7 @@ export const MapView: React.FC<MapViewProps> = ({
           
           {/* Top Overlay Controls Toolbar */}
           <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none gap-2">
-            <div className="bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-2 pointer-events-auto shadow-lg">
+            <div className="bg-slate-950/95 px-3 py-1.5 rounded-2xl border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-2 pointer-events-auto shadow-lg">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span className="font-semibold text-emerald-300">{activities.length} Stops</span>
               <span className="text-slate-400">•</span>
@@ -181,10 +226,10 @@ export const MapView: React.FC<MapViewProps> = ({
             <div className="flex items-center gap-1.5 pointer-events-auto">
               <button
                 onClick={() => setShowRouteLine((prev) => !prev)}
-                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg cursor-pointer backdrop-blur-md border ${
+                className={`px-2.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 shadow-lg cursor-pointer border transform-gpu active:scale-95 ${
                   showRouteLine
                     ? 'bg-emerald-600 text-white border-emerald-500'
-                    : 'bg-slate-950/80 text-slate-300 border-slate-700 hover:bg-slate-900'
+                    : 'bg-slate-950/95 text-slate-300 border-slate-700 hover:bg-slate-900'
                 }`}
               >
                 <Route className="w-3.5 h-3.5" />
@@ -193,7 +238,7 @@ export const MapView: React.FC<MapViewProps> = ({
 
               <button
                 onClick={() => setMapTypeId((prev) => (prev === 'roadmap' ? 'hybrid' : 'roadmap'))}
-                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/80 hover:bg-slate-900 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5 shadow-lg cursor-pointer backdrop-blur-md"
+                className="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-950/95 hover:bg-slate-900 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5 shadow-lg cursor-pointer transform-gpu active:scale-95"
               >
                 <Layers className="w-3.5 h-3.5" />
                 <span>{mapTypeId === 'roadmap' ? 'Satellite' : 'Roadmap'}</span>
@@ -247,37 +292,18 @@ export const MapView: React.FC<MapViewProps> = ({
                 {/* Advanced Markers for each stop */}
                 {activities.map((act, index) => {
                   const coord = activityCoordinates[index];
-                  const isSelected = selectedPinIndex === index;
                   const categoryStyle = CATEGORY_STYLES[act.category] || CATEGORY_STYLES.Sightseeing;
 
                   return (
-                    <AdvancedMarker
+                    <MapStopMarker
                       key={act.id}
-                      position={coord}
-                      title={`${index + 1}. ${act.title}`}
-                      onClick={() => handleMarkerClick(index)}
-                      zIndex={isSelected ? 100 : 10 + index}
-                    >
-                      <div
-                        className={`relative cursor-pointer transition-transform duration-200 ${
-                          isSelected ? 'scale-125 z-50' : 'hover:scale-110'
-                        }`}
-                      >
-                        <Pin
-                          background={isSelected ? '#059669' : categoryStyle.pinBg}
-                          borderColor={isSelected ? '#ffffff' : '#ffffff'}
-                          glyphColor="#ffffff"
-                          scale={isSelected ? 1.25 : 1.0}
-                        >
-                          <span className="text-[11px] font-black text-white">{index + 1}</span>
-                        </Pin>
-
-                        {/* Selected halo indicator */}
-                        {isSelected && (
-                          <span className="absolute -inset-1 rounded-full bg-emerald-400/30 animate-ping pointer-events-none" />
-                        )}
-                      </div>
-                    </AdvancedMarker>
+                      index={index}
+                      title={act.title}
+                      coord={coord}
+                      isSelected={selectedPinIndex === index}
+                      pinBg={categoryStyle.pinBg}
+                      onSelect={handleMarkerClick}
+                    />
                   );
                 })}
 
@@ -335,7 +361,7 @@ export const MapView: React.FC<MapViewProps> = ({
           </div>
 
           {/* Map Footer Legend */}
-          <div className="p-3 bg-slate-950/90 backdrop-blur-md border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+          <div className="p-3 bg-slate-950/95 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
             <div className="flex items-center gap-3 flex-wrap">
               <span className="flex items-center gap-1 text-slate-300">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> Sightseeing
@@ -363,7 +389,7 @@ export const MapView: React.FC<MapViewProps> = ({
           
           {/* Selected Stop Card */}
           {selectedActivity && (
-            <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 shadow-2xl border border-zinc-800 space-y-3.5 text-white">
+            <div className="bg-[#0a0a0c] rounded-3xl p-5 shadow-2xl border border-zinc-800 space-y-3.5 text-white">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800 text-xs font-bold flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-500" />
@@ -383,6 +409,7 @@ export const MapView: React.FC<MapViewProps> = ({
                     ? optimizePlaceImageUrl(selectedActivity.imageUrl, 480)
                     : resolvePlaceImage(selectedActivity.title, selectedActivity.category, selectedActivity.location, trip?.destination, 480)}
                   alt={selectedActivity.title}
+                  decoding="async"
                   onError={(e) => handleImageError(e, selectedActivity.category)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
@@ -444,7 +471,7 @@ export const MapView: React.FC<MapViewProps> = ({
           )}
 
           {/* Sequential Route Stop list */}
-          <div className="bg-black/95 backdrop-blur-2xl rounded-3xl p-5 shadow-2xl border border-zinc-800 space-y-3 text-white">
+          <div className="bg-[#0a0a0c] rounded-3xl p-5 shadow-2xl border border-zinc-800 space-y-3 text-white">
             <div className="flex items-center justify-between">
               <h4 className="text-xs font-bold uppercase tracking-wider text-zinc-400">
                 Day {currentDay.dayNumber} Stops Sequence
@@ -466,7 +493,7 @@ export const MapView: React.FC<MapViewProps> = ({
                       setSelectedPinIndex(i);
                       setShowInfoWindow(true);
                     }}
-                    className={`p-2.5 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
+                    className={`cv-auto p-2.5 rounded-2xl border transition-all flex items-center justify-between cursor-pointer ${
                       isSelected
                         ? 'border-emerald-500 bg-emerald-950/60 text-emerald-200 font-bold shadow-sm'
                         : 'border-zinc-800 hover:bg-zinc-900 text-zinc-300'
@@ -502,8 +529,8 @@ export const MapView: React.FC<MapViewProps> = ({
 
       {/* Google Maps API Key Configuration Modal */}
       {isKeyModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-left space-y-4">
+        <div className="fixed inset-0 z-50 bg-slate-950/80 modal-backdrop flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-800 text-left space-y-4 modal-panel transform-gpu">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400">

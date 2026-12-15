@@ -391,7 +391,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
   return (
     <div className="space-y-6 text-left max-w-7xl mx-auto px-2 sm:px-4">
       {/* Header Banner & API Setup Trigger */}
-      <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-7 shadow-xl border border-white/80 dark:border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-7 shadow-xl border border-white/80 dark:border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
             <div className="p-2.5 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
@@ -590,7 +590,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
           
           {/* Map Top Overlay Controls */}
           <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between pointer-events-none gap-2">
-            <div className="bg-slate-950/85 backdrop-blur-md px-3.5 py-1.5 rounded-2xl border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-2 pointer-events-auto shadow-lg">
+            <div className="bg-slate-950/95 px-3.5 py-1.5 rounded-2xl border border-slate-700/80 text-xs font-medium text-slate-200 flex items-center gap-2 pointer-events-auto shadow-lg">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               <span className="font-semibold text-emerald-300">
                 {selectedPlace ? selectedPlace.name : 'Interactive Map'}
@@ -604,7 +604,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
             <div className="flex items-center gap-1.5 pointer-events-auto">
               <button
                 onClick={() => setMapTypeId((prev) => (prev === 'roadmap' ? 'hybrid' : 'roadmap'))}
-                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950/80 hover:bg-slate-900 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5 shadow-lg cursor-pointer backdrop-blur-md"
+                className="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950/95 hover:bg-slate-900 text-slate-200 border border-slate-700 transition-all flex items-center gap-1.5 shadow-lg cursor-pointer transform-gpu active:scale-95"
               >
                 <Layers className="w-3.5 h-3.5" />
                 <span>{mapTypeId === 'roadmap' ? 'Satellite' : 'Roadmap'}</span>
@@ -616,7 +616,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
                     setMapCenter(userLocation);
                     setMapZoom(16);
                   }}
-                  className="p-2 rounded-xl bg-slate-950/80 hover:bg-slate-900 text-emerald-400 border border-slate-700 transition-all shadow-lg cursor-pointer backdrop-blur-md"
+                  className="p-2 rounded-xl bg-slate-950/95 hover:bg-slate-900 text-emerald-400 border border-slate-700 transition-all shadow-lg cursor-pointer transform-gpu active:scale-95"
                   title="Recenter to my location"
                 >
                   <LocateFixed className="w-4 h-4" />
@@ -627,7 +627,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
 
           {/* Loading Overlay */}
           {isDetailLoading && (
-            <div className="absolute inset-0 z-20 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center">
+            <div className="absolute inset-0 z-20 bg-slate-950/75 modal-backdrop flex items-center justify-center">
               <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 shadow-2xl border border-slate-200 dark:border-slate-800 flex items-center gap-3">
                 <Loader2 className="w-5 h-5 text-emerald-600 animate-spin" />
                 <span className="text-xs font-bold text-slate-900 dark:text-white">
@@ -729,7 +729,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
           </div>
 
           {/* Map Footer Bar */}
-          <div className="p-3 bg-slate-950/90 backdrop-blur-md border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
+          <div className="p-3 bg-slate-950/95 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span className="font-mono text-[11px] text-slate-300">
@@ -789,7 +789,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
 
           {/* TAB 1: Selected Place Card */}
           {activeTab === 'details' && selectedPlace && (
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-4 animate-fadeIn">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-4 animate-fadeIn">
               
               {/* Photo or Category Header */}
               {selectedPlace.photoUrl ? (
@@ -797,6 +797,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
                   <img
                     src={selectedPlace.photoUrl}
                     alt={selectedPlace.name}
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
@@ -966,7 +967,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
 
           {/* TAB 2: Saved Places History */}
           {activeTab === 'saved' && (
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-3 animate-fadeIn">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Saved Places Database ({savedPlaces.length})
@@ -992,7 +993,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
                       <div
                         key={p.placeId}
                         onClick={() => handleSelectSavedPlace(p)}
-                        className={`p-3 rounded-2xl border transition-all flex items-start justify-between gap-2 cursor-pointer ${
+                        className={`cv-auto p-3 rounded-2xl border transition-all flex items-start justify-between gap-2 cursor-pointer ${
                           isSelected
                             ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 shadow-sm'
                             : 'border-slate-200/70 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80'
@@ -1032,7 +1033,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
 
           {/* TAB 3: Nearby Query Results */}
           {activeTab === 'nearby' && (
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-3 animate-fadeIn">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-xl border border-white/80 dark:border-white/15 space-y-3 animate-fadeIn">
               <div className="flex items-center justify-between">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   Search Results ({queryResults.length})
@@ -1051,7 +1052,7 @@ const MapPlaceSearchViewInner: React.FC<MapPlaceSearchViewProps> = ({
                         setMapZoom(16);
                         setActiveTab('details');
                       }}
-                      className={`p-3 rounded-2xl border transition-all flex items-start justify-between gap-2 cursor-pointer ${
+                      className={`cv-auto p-3 rounded-2xl border transition-all flex items-start justify-between gap-2 cursor-pointer ${
                         isSelected
                           ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 shadow-sm'
                           : 'border-slate-200/70 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/80'
